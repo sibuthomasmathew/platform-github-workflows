@@ -95,13 +95,11 @@ jobs:
 
 Trivy results are uploaded to [GitHub Code Scanning](https://docs.github.com/en/code-security/code-scanning) as SARIF, even when the scan fails, so findings are always visible in the Security tab.
 
+Separately, this repository’s [workflow lint check](.github/workflows/actionlint.yml) uses `actionlint` to validate GitHub Actions syntax, expressions, and local reusable workflow calls. It is not part of the reusable security baseline. Run `actionlint` from the repository root to reproduce the check.
+
 ---
 
 ## Contributing
-
-### Validate workflow changes
-
-[Workflow lint](.github/workflows/actionlint.yml) runs [actionlint](https://github.com/rhysd/actionlint) via the [Marketplace action](https://github.com/marketplace/actions/actionlint) on pull requests and pushes to `main`. It checks GitHub Actions syntax, expressions, and local reusable workflow calls. Run `actionlint` from the repository root to reproduce the check locally using the version pinned in the workflow. It does not execute the workflows.
 
 ### Adding a new workflow
 
